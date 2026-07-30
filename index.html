@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaleil ❤️ Myleya</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:linear-gradient(135deg,#ff4d6d,#ff8fab,#ffc2d1);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.card{
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(12px);
+    border-radius:25px;
+    padding:40px;
+    text-align:center;
+    color:white;
+    width:90%;
+    max-width:550px;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+h1{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+#counter{
+    font-size:32px;
+    font-weight:bold;
+    margin:20px 0;
+}
+
+.small{
+    font-size:18px;
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    font-size:20px;
+    animation:float 10s linear infinite;
+    opacity:.5;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+<h1>❤️ Jaleil & Myleya ❤️</h1>
+
+<div class="small">Together since</div>
+<h2>February 1, 2026</h2>
+
+<div id="counter"></div>
+
+<p>Every day with you is another blessing. 💕</p>
+</div>
+
+<script>
+
+const start = new Date(2026,1,1);
+
+function update(){
+
+const now = new Date();
+
+let years = now.getFullYear()-start.getFullYear();
+let months = now.getMonth()-start.getMonth();
+let days = now.getDate()-start.getDate();
+
+if(days<0){
+months--;
+days += new Date(now.getFullYear(),now.getMonth(),0).getDate();
+}
+
+if(months<0){
+years--;
+months+=12;
+}
+
+let text="";
+
+if(years>0){
+text += years + (years==1?" year ":" years ");
+}
+
+text += months + (months==1?" month ":" months ");
+text += days + (days==1?" day":" days");
+
+document.getElementById("counter").innerHTML=text;
+
+}
+
+update();
+setInterval(update,60000);
+
+for(let i=0;i<40;i++){
+
+const h=document.createElement("div");
+
+h.className="heart";
+h.innerHTML="❤";
+
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(6+Math.random()*8)+"s";
+h.style.fontSize=(12+Math.random()*25)+"px";
+h.style.animationDelay=Math.random()*8+"s";
+
+document.body.appendChild(h);
+
+}
+
+</script>
+
+</body>
+</html>
